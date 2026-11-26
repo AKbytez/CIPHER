@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Next.js
+frontend/.next/
+frontend/out/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+backend/.venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+frontend/.env.local
+
+# IDE
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db

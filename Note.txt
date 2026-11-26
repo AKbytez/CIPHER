@@ -1,0 +1,48 @@
+Where could we need to change address when we will deploy this project.
+1. Backend - main.py : line 13 : allow_origins=["http://localhost:3000"],
+
+CIPHER/
+│
+├── frontend/
+│   │
+│   ├── public/
+│   │
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── layout.js
+│   │   │   ├── page.js
+│   │   │   └── globals.css
+│   │   │
+│   │   ├── components/
+│   │   │   ├── layout/
+│   │   │   ├── dashboard/
+│   │   │   └── common/
+│   │   │
+│   │   └── lib/
+│   │       └── api.js
+│   │
+│   ├── package.json
+│   └── ...
+│
+├── backend/
+│   │
+│   ├── app/
+│   │   ├── main.py
+│   │   │
+│   │   ├── routers/
+│   │   │   ├── system.py
+│   │   │   ├── alerts.py
+│   │   │   └── logs.py
+│   │   │
+│   │   ├── services/
+│   │   ├── detection/
+│   │   ├── ml/
+│   │   ├── models/
+│   │   └── core/
+│   │
+│   ├── tests/
+│   ├── .venv/
+│   └── requirements.txt
+│
+├── .gitignore
+└── README.md
