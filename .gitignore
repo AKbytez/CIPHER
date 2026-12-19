@@ -1,17 +1,11 @@
-# Dependencies
-node_modules/
+# Python virtual environments
+.venv/
+venv/
+backend/.venv/
 
-# Next.js
-frontend/.next/
-frontend/out/
-
-# Python
+# Python cache
 __pycache__/
 *.py[cod]
-*.pyo
-
-# Virtual environment
-backend/.venv/
 
 # Environment variables
 .env
@@ -19,9 +13,21 @@ backend/.venv/
 !.env.example
 frontend/.env.local
 
-# IDE
-.vscode/
+# Next.js
+node_modules/
+frontend/.next/
+frontend/out/
 
-# Operating system
+# IDE and OS
+.vscode/
 .DS_Store
 Thumbs.db
+
+# Temporary files and archives
+*.zip
+*.log
+
+# Python test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/

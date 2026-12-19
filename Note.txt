@@ -1,5 +1,7 @@
 Where could we need to change address when we will deploy this project.
 1. Backend - main.py : line 13 : allow_origins=["http://localhost:3000"],
+2. Backend>app>core>config.py Databse configuration part
+3. Frontend>src>lib>api.js - const API_BASE_URL = "http://localhost:8000";
 
 CIPHER/
 │
@@ -46,3 +48,4 @@ CIPHER/
 │
 ├── .gitignore
 └── README.md
+
