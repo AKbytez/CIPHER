@@ -1,7 +1,8 @@
-// Why create this file?
-// Instead of writing backend URLs inside every component, we'll centralize API communication.Later, when we add endpoints for alerts, analytics, and system health, we can manage those API calls in this directory.
+// Centralized backend API configuration
+const API_BASE_URL = (
+    process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+).replace(/\/+$/, "");
 
-const API_BASE_URL = "http://localhost:8000";
 
 // Fetch security events
 export async function getSecurityEvents() {
@@ -43,7 +44,7 @@ export async function getAlerts() {
 export async function updateAlertStatus(alertId, status) {
     try {
         const response = await fetch(
-            `${API_BASE_URL}/api/alerts/${alertId}/status?status=${status}`,
+            `${API_BASE_URL}/api/alerts/${alertId}/status?status=${encodeURIComponent(status)}`,
             {
                 method: "PATCH"
             }
@@ -84,6 +85,7 @@ export async function runDetection() {
     }
 }
 
+
 // Trigger ML anomaly detection
 export async function runMLAnalysis() {
     try {
@@ -110,12 +112,20 @@ export async function runMLAnalysis() {
     }
 }
 
+
+// Fetch dashboard statistics
 export async function getDashboardStats() {
-    const response = await fetch(`${API_BASE_URL}/api/dashboard/stats`);
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/dashboard/stats`);
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch dashboard statistics");
+        if (!response.ok) {
+            throw new Error("Failed to fetch dashboard statistics");
+        }
+
+        return await response.json();
+
+    } catch (error) {
+        console.error("Dashboard API Error:", error);
+        throw error;
     }
-
-    return response.json();
 }
